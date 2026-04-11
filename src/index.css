@@ -715,6 +715,9 @@ ul {
 }
 
 .about-interest-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 16px;
   background: var(--accent-gradient-subtle);
   border: 1px solid var(--border-subtle);
@@ -724,6 +727,11 @@ ul {
   font-weight: 500;
   color: var(--text-primary);
   transition: var(--transition-fast);
+}
+
+.about-interest-tag svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .about-interest-tag:hover {
@@ -1357,8 +1365,25 @@ ul {
 }
 
 .lab-card-icon {
-  font-size: 2.5rem;
-  margin-bottom: 16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent-gradient-subtle);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  color: var(--accent);
+  transition: var(--transition-smooth);
+  box-shadow: 0 0 16px rgba(100, 216, 255, 0.05);
+}
+
+.lab-card:hover .lab-card-icon {
+  background: rgba(100, 216, 255, 0.12);
+  border-color: rgba(100, 216, 255, 0.35);
+  box-shadow: 0 0 24px rgba(100, 216, 255, 0.15);
+  transform: scale(1.1);
 }
 
 .lab-card-title {
@@ -1636,8 +1661,16 @@ ul {
   align-items: center;
   justify-content: center;
   background: var(--accent-gradient-subtle);
+  border: 1px solid var(--border-accent);
   border-radius: 12px;
-  font-size: 1.2rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.contact-link-item:hover .contact-link-icon {
+  background: rgba(100, 216, 255, 0.12);
+  box-shadow: 0 0 16px rgba(100, 216, 255, 0.12);
 }
 
 .contact-link-text {
