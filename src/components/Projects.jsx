@@ -225,7 +225,15 @@ export default function Projects() {
                 {projects.map((project, idx) => (
                     <div className="project-card reveal" key={idx}>
                         <div className="project-info">
-                            <span className="project-number">Project {project.number}</span>
+                            <div className="project-number-row">
+                                <span className="project-number">Project {project.number}</span>
+                                {project.liveLink && (
+                                    <span className="project-live-badge">
+                                        <span className="project-live-dot" />
+                                        LIVE
+                                    </span>
+                                )}
+                            </div>
                             <h3 className="project-title">{project.title}</h3>
                             <p className="project-impact">{project.impact}</p>
 

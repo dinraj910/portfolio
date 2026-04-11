@@ -10,7 +10,7 @@ export default function Hero() {
                 <div className="hero-content">
                     <div className="hero-badge">
                         <span className="pulse" />
-                        Available for Collaborations &amp; Projects
+                        Open to Full-Time Roles · AI Engineer
                     </div>
 
                     <p className="hero-greeting">Hello, I'm</p>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Education from './components/Education';
 import TechStack from './components/TechStack';
 import Projects from './components/Projects';
 import AILab from './components/AILab';
@@ -35,6 +36,7 @@ function App() {
       <Navbar />
       <Hero />
       <About />
+      <Education />
       <TechStack />
       <Projects />
       <AILab />
