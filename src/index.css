@@ -430,6 +430,73 @@ ul {
   height: 18px;
 }
 
+/* === RESUME DOWNLOAD BUTTON === */
+.btn-resume {
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  color: #0a0a0f;
+  box-shadow: 0 0 30px rgba(167, 139, 250, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-resume::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #c084fc, #fb7185);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.btn-resume:hover::before {
+  opacity: 1;
+}
+
+.btn-resume:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(167, 139, 250, 0.4);
+}
+
+.btn-resume svg,
+.btn-resume span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure text/icon stays above ::before overlay */
+.btn-resume * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar resume link */
+.navbar-resume {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 16px !important;
+  border: 1px solid rgba(167, 139, 250, 0.35) !important;
+  border-radius: 8px;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: var(--accent-warm) !important;
+  background: rgba(167, 139, 250, 0.06) !important;
+  transition: var(--transition-fast);
+}
+
+.navbar-resume:hover {
+  background: rgba(167, 139, 250, 0.14) !important;
+  border-color: rgba(167, 139, 250, 0.6) !important;
+  color: #c4b5fd !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(167, 139, 250, 0.2);
+}
+
+.navbar-resume::after {
+  display: none !important;
+}
+
+
 .hero-stats {
   display: flex;
   gap: 48px;
