@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinraj K Dinesh — AI Engineer & Full-Stack Software Engineer</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. COLOR PALETTE & DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      /* Dark Theme (Default) */
+      --bg-dark: #0d131a;          
+      --bg-card: #151d27;          
+      --bg-card-hover: #1c2735;    
+      --bg-nav: rgba(13, 19, 26, 0.75);
+      
+      --accent-coral: #ff6b52;     
+      --accent-coral-hover: #ff5236;
+      --accent-coral-glow: rgba(255, 107, 82, 0.25);
+      
+      --text-white: #ffffff;
+      --text-heading: #f0f4f8;
+      --text-muted: #8c9ba8;
+      --text-dim: #5a6875;
+      
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.15);
+      --border-accent: rgba(255, 107, 82, 0.3);
+      
+      --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-dark: #f4f6f8;
+      --bg-card: #ffffff;
+      --bg-card-hover: #eaeff4;
+      --bg-nav: rgba(244, 246, 248, 0.85);
+      
+      --text-white: #0d131a;
+      --text-heading: #0d131a;
+      --text-muted: #5a6875;
+      --text-dim: #9aa7b4;
+      
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --border-medium: rgba(0, 0, 0, 0.15);
+      --border-accent: rgba(255, 107, 82, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-medium);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-coral);
+    }
+
+    ::selection {
+      background: var(--accent-coral);
+      color: #fff;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-heading);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-coral), #ff8a75);
+      width: 0%;
+      z-index: 1001;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Canvas Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Desktop Cursor */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-coral);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background-color 0.3s ease, border-radius 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border-accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), border-color 0.3s ease;
+    }
+
+    /* Cursor States */
+    body.cursor-hover .custom-cursor {
+      width: 14px;
+      height: 14px;
+      background-color: var(--accent-coral);
+    }
+    body.cursor-hover .cursor-follower {
+      width: 44px;
+      height: 44px;
+      border-color: var(--accent-coral);
+    }
+
+    body.cursor-view .custom-cursor {
+      width: 64px;
+      height: 64px;
+      background-color: var(--accent-coral);
+      content: 'VIEW ↗';
+    }
+    body.cursor-view .custom-cursor::after {
+      content: 'VIEW ↗';
+    }
+    body.cursor-view .cursor-follower {
+      opacity: 0;
+    }
+
+    /* Scroll Reveal Effect */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .accent-line-left {
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      background-color: var(--accent-coral);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.85rem 1.8rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: var(--font-heading);
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-coral {
+      background-color: var(--accent-coral);
+      color: #ffffff;
+      border: 1px solid var(--accent-coral);
+    }
+
+    .btn-coral:hover {
+      background-color: var(--accent-coral-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px var(--accent-coral-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-white);
+      border: 1px solid var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-white);
+      background-color: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1.25rem;
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       2. FIXED NAVBAR & MOBILE MENU
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.8rem 0;
+      transition: all 0.4s var(--ease-out);
+    }
+
+    .header.scrolled {
+      padding: 1rem 0;
+      background: var(--bg-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-white);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-logo .dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-coral);
+      border-radius: 50%;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+      position: relative;
+      padding: 0.3rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent-coral);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-white);
+    }
+
+    .nav-link.active::after, .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent-coral);
+      color: var(--accent-coral);
+      transform: rotate(15deg);
+    }
+
+    .theme-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Hamburger Mobile Icon */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 1002;
+    }
+
+    .mobile-menu-btn span {
+      width: 24px;
+      height: 2px;
+      background-color: var(--text-white);
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .mobile-menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-menu-btn.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Fullscreen Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-dark);
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out);
+    }
+
+    .mobile-drawer.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .mobile-nav-link {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-white);
+      transition: color 0.3s ease;
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--accent-coral);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: 11rem;
+      padding-bottom: 6rem;
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-label {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-coral);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      color: var(--text-white);
+      line-height: 1.05;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-role-title {
+      font-family: var(--font-heading);
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+      line-height: 1.3;
+      color: var(--text-heading);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero-supporting {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .social-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .social-link {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .social-link:hover {
+      color: var(--accent-coral);
+      transform: translateY(-2px);
+    }
+
+    /* Classic Compact Round Avatar Frame */
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-round-frame {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border-medium);
+      padding: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s var(--ease-out), border-color 0.4s ease;
+    }
+
+    .avatar-round-frame:hover {
+      transform: scale(1.03);
+      border-color: var(--accent-coral);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-card-hover), var(--bg-dark));
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-monogram {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-coral);
+      letter-spacing: 0.05em;
+    }
+
+    .avatar-glow-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px dashed var(--accent-coral);
+      opacity: 0.3;
+      animation: rotateRing 25s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Interactive Tech Strip Marquee */
+    .marquee-section {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .tech-pill {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tech-pill:hover {
+      color: var(--accent-coral);
+    }
+
+    .tech-pill-tooltip {
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-out);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    .tech-pill-tooltip span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .tech-pill-tooltip strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-white);
+    }
+
+    .tech-pill:hover .tech-pill-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       4. INTRO EDITORIAL STATEMENT & STACK/STATS
+       ========================================================================== */
+    .intro-section {
+      padding: 8rem 0;
+    }
+
+    .editorial-statement-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: flex-start;
+    }
+
+    .editorial-big-text {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      color: var(--text-heading);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .editorial-body-wrap {
+      padding-top: 0.5rem;
+    }
+
+    .editorial-body {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .credible-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 2rem;
+    }
+
+    .stat-box .stat-num {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .stat-box .stat-num span {
+      color: var(--accent-coral);
+    }
+
+    .stat-box .stat-lbl {
+      font-size: 0.8rem;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE CAPABILITIES / SERVICES
+       ========================================================================== */
+    .capabilities-section {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--accent-coral);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--text-white);
+    }
+
+    .capabilities-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .capability-item {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 0.15fr 0.4fr 0.45fr;
+      align-items: center;
+      transition: background-color 0.4s ease, padding 0.4s var(--ease-out);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .capability-item:hover {
+      padding-left: 1.5rem;
+      background: rgba(255, 107, 82, 0.02);
+    }
+
+    .cap-num {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--accent-coral);
+      font-weight: 700;
+    }
+
+    .cap-title {
+      font-size: 1.8rem;
+      color: var(--text-white);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .capability-item:hover .cap-title {
+      transform: translateX(10px);
+    }
+
+    .cap-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       6. RICH EDITORIAL PROJECTS WITH TECH STACK LOGOS
+       ========================================================================== */
+    .projects-section {
+      padding: 8rem 0;
+    }
+
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9rem;
+    }
+
+    .project-editorial-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .project-editorial-card.reverse {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .project-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-number {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-coral);
+    }
+
+    .project-category-tag {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .project-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--text-white);
+      margin-bottom: 1rem;
+    }
+
+    .project-tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .tech-logo-badge:hover {
+      border-color: var(--accent-coral);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .tech-logo-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .project-summary {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+    }
+
+    .project-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .project-visual-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+      position: relative;
+      aspect-ratio: 16/10;
+      cursor: pointer;
+      transition: transform 0.5s var(--ease-out), border-color 0.4s ease;
+    }
+
+    .project-visual-frame:hover {
+      border-color: var(--border-accent);
+    }
+
+    .visual-inner-canvas {
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: radial-gradient(circle at top right, rgba(255,107,82,0.08), transparent 60%);
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .project-visual-frame:hover .visual-inner-canvas {
+      transform: scale(1.02);
+    }
+
+    .arch-diagram-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0.8rem;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .arch-node {
+      background: rgba(13, 19, 26, 0.8);
+      border: 1px solid var(--border-medium);
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      color: var(--text-white);
+    }
+
+    .arch-arrow {
+      color: var(--accent-coral);
+      font-weight: 700;
+    }
+
+    .detection-overlay-mock {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #080c11;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bounding-box-demo {
+      position: absolute;
+      top: 25%;
+      left: 30%;
+      width: 40%;
+      height: 45%;
+      border: 2px solid #38ef7d;
+      background: rgba(56, 239, 125, 0.1);
+      border-radius: 4px;
+    }
+
+    .bounding-label {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      background: #38ef7d;
+      color: #000;
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .dashboard-mock-window {
+      background: var(--bg-dark);
+      border-radius: 8px;
+      height: 100%;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .mock-window-bar {
+      height: 28px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      padding: 0 0.8rem;
+      gap: 6px;
+    }
+
+    .window-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .mock-dashboard-content {
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 0.3fr 0.7fr;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .mock-sidebar {
+      background: var(--bg-card);
+      border-radius: 4px;
+    }
+
+    .mock-chart-area {
+      background: var(--bg-card);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 1rem;
+    }
+
+    .chart-bar {
+      flex: 1;
+      background: var(--accent-coral);
+      opacity: 0.7;
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* ==========================================================================
+       7. FULLSCREEN PROJECT CASE STUDY OVERLAY MODAL
+       ========================================================================== */
+    .case-study-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-dark);
+      z-index: 2000;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out);
+    }
+
+    .case-study-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-close-btn {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      color: var(--text-white);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      z-index: 2001;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent-coral);
+      border-color: var(--accent-coral);
+    }
+
+    .modal-content-container {
+      max-width: 900px;
+      margin: 6rem auto 4rem;
+      padding: 0 2rem;
+    }
+
+    .case-study-header {
+      margin-bottom: 3rem;
+    }
+
+    .case-study-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--text-white);
+      margin-bottom: 1rem;
+    }
+
+    .case-study-section-block {
+      margin-bottom: 3rem;
+    }
+
+    .case-study-heading {
+      font-size: 1.4rem;
+      color: var(--accent-coral);
+      margin-bottom: 1rem;
+    }
+
+    .case-study-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. TECH STACK & TOOLS SECTION (REPLACED PLAYGROUND)
+       ========================================================================== */
+    .tech-stack-section {
+      padding: 8rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tech-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .tech-category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
+    }
+
+    .tech-category-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+    }
+
+    .tech-category-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--text-white);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .tech-category-title span {
+      color: var(--accent-coral);
+    }
+
+    .tech-items-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .tech-item-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-heading);
+      transition: all 0.25s ease;
+    }
+
+    .tech-item-badge:hover {
+      border-color: var(--accent-coral);
+      color: var(--accent-coral);
+      transform: translateY(-2px);
+    }
+
+    .tech-item-badge svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       9. EXPERIENCE & TECHNICAL JOURNEY
+       ========================================================================== */
+    .experience-section {
+      padding: 8rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .role-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 3rem;
+      margin-bottom: 5rem;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .role-title {
+      font-size: 1.8rem;
+      color: var(--text-white);
+    }
+
+    .role-company {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--accent-coral);
+      margin-top: 0.2rem;
+    }
+
+    .role-date {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    .tech-grid-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .journey-timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .timeline-node {
+      position: relative;
+    }
+
+    .timeline-node::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.3rem;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      box-shadow: 0 0 10px var(--accent-coral);
+    }
+
+    .node-stage {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--text-white);
+      margin-bottom: 0.3rem;
+    }
+
+    .node-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       10. HUMAN ABOUT ME & PERSONAL INTERESTS
+       ========================================================================== */
+    .about-human-section {
+      padding: 8rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .human-headline {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      color: var(--text-white);
+      margin-bottom: 2rem;
+    }
+
+    .interests-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .interest-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.8rem 1.6rem;
+      border-radius: 30px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* ==========================================================================
+       11. CONTACT SIGNATURE SECTION
+       ========================================================================== */
+    .contact-section {
+      padding: 9rem 0 6rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .contact-banner-cta {
+      margin-bottom: 5rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .big-cta-text {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      color: var(--text-white);
+      line-height: 1.05;
+      transition: color 0.3s ease;
+    }
+
+    .big-cta-text:hover {
+      color: var(--accent-coral);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .form-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-medium);
+      padding: 1.2rem 0;
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-bottom-color: var(--accent-coral);
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    footer {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid, .editorial-statement-grid, .project-editorial-card, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .capability-item {
+        grid-template-columns: 0.1fr 1fr;
+        gap: 1rem;
+      }
+      .cap-desc {
+        grid-column: span 2;
+      }
+
+      .custom-cursor, .cursor-follower {
+        display: none !important;
+      }
+
+      .hero-portrait-wrap {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .credible-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="progressBar"></div>
+
+  <!-- Subtle Grain Visual Texture Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Desktop Custom Interactive Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- FIXED NAVBAR -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="#" class="brand-logo">
+          DINRAJ <span class="dot"></span>
+        </a>
+
+        <div class="nav-controls">
+          <ul class="nav-menu">
+            <li><a href="#work" class="nav-link">Work</a></li>
+            <li><a href="#techstack" class="nav-link">Tech Stack</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+
+          <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme">
+            <svg viewBox="0 0 24 24" id="themeIcon">
+              <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+            </svg>
+          </button>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE FULLSCREEN DRAWER MENU -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <ul class="mobile-nav-list">
+      <li><a href="#work" class="mobile-nav-link">Work</a></li>
+      <li><a href="#techstack" class="mobile-nav-link">Tech Stack</a></li>
+      <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+      <li><a href="#about" class="mobile-nav-link">About</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <div class="hero-content">
+          <div class="hero-label reveal">
+            <span class="accent-line-left"></span> Portfolio
+          </div>
+          <h1 class="hero-name reveal">DINRAJ K DINESH</h1>
+          <div class="hero-role-title reveal">AI ENGINEER · FULL-STACK SOFTWARE ENGINEER</div>
+          
+          <h2 class="hero-headline reveal">
+            I build intelligent software that solves real problems.
+          </h2>
+          
+          <p class="hero-supporting reveal">
+            AI systems, computer vision, SaaS products and full-stack applications — designed, engineered and shipped.
+          </p>
+
+          <div class="hero-cta-group reveal">
+            <a href="#work" class="btn btn-coral">Explore My Work</a>
+            <a href="#contact" class="btn btn-outline">Let's Talk</a>
+          </div>
+
+          <!-- Hero Social Links Bar -->
+          <div class="social-bar reveal">
+            <a href="https://github.com" target="_blank" class="social-link">GitHub ↗</a>
+            <a href="https://linkedin.com" target="_blank" class="social-link">LinkedIn ↗</a>
+            <a href="https://leetcode.com" target="_blank" class="social-link">LeetCode ↗</a>
+            <a href="https://huggingface.co" target="_blank" class="social-link">Hugging Face ↗</a>
+          </div>
+        </div>
+
+        <!-- RESTORED CLEAN COMPACT ROUND AVATAR STYLE -->
+        <div class="hero-portrait-wrap reveal">
+          <div class="avatar-round-frame">
+            <div class="avatar-glow-ring"></div>
+            <div class="avatar-inner">
+              <span class="avatar-monogram">DKD</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TECH STACK MARQUEE STRIP -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="tech-pill">
+        PyTorch
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>CRNN OCR, Damage Assessment</strong></div>
+      </div>
+      <div class="tech-pill">
+        FastAPI
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>CRNN OCR Backend</strong></div>
+      </div>
+      <div class="tech-pill">
+        OpenCV
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>Pothole System, Damage Pipeline</strong></div>
+      </div>
+      <div class="tech-pill">
+        React.js
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>VitaCraft AI, Web Platforms</strong></div>
+      </div>
+      <div class="tech-pill">
+        Node.js
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>SaaS Rest APIs</strong></div>
+      </div>
+      <div class="tech-pill">
+        TensorFlow
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>Model Optimization</strong></div>
+      </div>
+      <div class="tech-pill">
+        Docker
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>Microservices Deployment</strong></div>
+      </div>
+      <div class="tech-pill">
+        OpenSearch
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>Enterprise Search Engineering</strong></div>
+      </div>
+      <!-- Duplicate Set for Smooth Loop -->
+      <div class="tech-pill">
+        PyTorch
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>CRNN OCR, Damage Assessment</strong></div>
+      </div>
+      <div class="tech-pill">
+        FastAPI
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>CRNN OCR Backend</strong></div>
+      </div>
+      <div class="tech-pill">
+        OpenCV
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>Pothole System, Damage Pipeline</strong></div>
+      </div>
+      <div class="tech-pill">
+        React.js
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>VitaCraft AI, Web Platforms</strong></div>
+      </div>
+      <div class="tech-pill">
+        Node.js
+        <div class="tech-pill-tooltip"><span>Used In</span><strong>SaaS Rest APIs</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO EDITORIAL STATEMENT SECTION -->
+  <section class="intro-section" id="about-intro">
+    <div class="container">
+      <div class="editorial-statement-grid">
+        
+        <div class="editorial-big-text reveal">
+          Engineering intelligent systems, not just interfaces.
+        </div>
+
+        <div class="editorial-body-wrap reveal">
+          <p class="editorial-body">
+            I operate at the intersection of machine learning research and full-stack software development. By connecting custom deep learning models with responsive user experiences, I turn complex algorithms into seamless digital products.
+          </p>
+
+          <div class="credible-stats-grid">
+            <div class="stat-box">
+              <div class="stat-num">80<span>+</span></div>
+              <div class="stat-lbl">Projects Built</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">9.1</div>
+              <div class="stat-lbl">CGPA Academic</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">AI<span>+</span>FS</div>
+              <div class="stat-lbl">Core Focus</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CAPABILITIES / SERVICES -->
+  <section class="capabilities-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Capabilities</div>
+        <h2 class="section-title">Areas of Expertise</h2>
+      </div>
+
+      <div class="capabilities-list reveal">
+        
+        <div class="capability-item">
+          <div class="cap-num">01</div>
+          <div class="cap-title">AI & ML Systems</div>
+          <div class="cap-desc">
+            End-to-end machine learning pipelines, sequence models, custom neural networks, and scalable model deployment using FastAPI and PyTorch.
+          </div>
+        </div>
+
+        <div class="capability-item">
+          <div class="cap-num">02</div>
+          <div class="cap-title">Computer Vision & OCR</div>
+          <div class="cap-desc">
+            Real-time object detection (YOLO), image segmentation, character-free line OCR using CRNN and CTC loss, and structural analysis.
+          </div>
+        </div>
+
+        <div class="capability-item">
+          <div class="cap-num">03</div>
+          <div class="cap-title">Full-Stack Engineering</div>
+          <div class="cap-desc">
+            Modern SaaS architectures with React, Node.js, RESTful microservices, database design, Docker containerization, and OpenSearch integrations.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS SECTION -->
+  <section class="projects-section" id="work">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Selected Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+      </div>
+
+      <div class="projects-stack">
+        
+        <!-- PROJECT 01 -->
+        <div class="project-editorial-card reveal" data-project="01">
+          <div class="project-info">
+            <div class="project-meta-top">
+              <span class="project-number">01</span>
+              <span class="project-category-tag">Computer Vision / OCR</span>
+            </div>
+            <h3 class="project-title">CRNN OCR Sequence Recognition</h3>
+            
+            <div class="project-tech-stack">
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4h-2V7h2z"/></svg>
+                Python
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                PyTorch
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+                BiLSTM
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8L19.2 8 12 11.2 4.8 8 12 4.8z"/></svg>
+                FastAPI
+              </span>
+            </div>
+
+            <p class="project-summary">
+              Line-level sequence recognition system utilizing Convolutional Recurrent Neural Networks with CTC loss for character segmentation-free text transcription.
+            </p>
+            <div class="project-btn-group">
+              <button class="btn btn-coral btn-sm open-modal-btn" data-modal="modal-1">View Case Study ↗</button>
+              <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-visual-frame open-modal-btn" data-modal="modal-1">
+            <div class="visual-inner-canvas">
+              <div class="arch-diagram-box">
+                <div class="arch-node">CNN Feature Map</div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">BiLSTM Sequence</div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">CTC Loss</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 02 -->
+        <div class="project-editorial-card reverse reveal" data-project="02">
+          <div class="project-visual-frame open-modal-btn" data-modal="modal-2">
+            <div class="visual-inner-canvas">
+              <div class="detection-overlay-mock">
+                <div class="bounding-box-demo">
+                  <span class="bounding-label">Structural Crack 98.4%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div class="project-meta-top">
+              <span class="project-number">02</span>
+              <span class="project-category-tag">Deep Learning / Inspection</span>
+            </div>
+            <h3 class="project-title">Structural Damage Severity Assessment</h3>
+            
+            <div class="project-tech-stack">
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4h-2V7h2z"/></svg>
+                PyTorch
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+                OpenCV
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>
+                CNN Architecture
+              </span>
+            </div>
+
+            <p class="project-summary">
+              Automated computer vision system trained to evaluate structural image feeds, categorizing risk metrics and defect severity levels in real-time.
+            </p>
+            <div class="project-btn-group">
+              <button class="btn btn-coral btn-sm open-modal-btn" data-modal="modal-2">View Case Study ↗</button>
+              <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 03 -->
+        <div class="project-editorial-card reveal" data-project="03">
+          <div class="project-info">
+            <div class="project-meta-top">
+              <span class="project-number">03</span>
+              <span class="project-category-tag">Autonomous Systems</span>
+            </div>
+            <h3 class="project-title">Pothole Intelligence System</h3>
+            
+            <div class="project-tech-stack">
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+                YOLO v8
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+                Python
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+                OpenCV
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>
+                TensorFlow
+              </span>
+            </div>
+
+            <p class="project-summary">
+              Fine-tuned custom object detection network developed to detect and track surface road anomalies for civil infrastructure assessment.
+            </p>
+            <div class="project-btn-group">
+              <button class="btn btn-coral btn-sm open-modal-btn" data-modal="modal-3">View Case Study ↗</button>
+              <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-visual-frame open-modal-btn" data-modal="modal-3">
+            <div class="visual-inner-canvas">
+              <div class="arch-diagram-box">
+                <div class="arch-node">Video Stream</div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">YOLO Engine</div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">GPS Telemetry</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 04 -->
+        <div class="project-editorial-card reverse reveal" data-project="04">
+          <div class="project-visual-frame open-modal-btn" data-modal="modal-4">
+            <div class="visual-inner-canvas">
+              <div class="dashboard-mock-window">
+                <div class="mock-window-bar">
+                  <div class="window-dot"></div>
+                  <div class="window-dot"></div>
+                  <div class="window-dot"></div>
+                </div>
+                <div class="mock-dashboard-content">
+                  <div class="mock-sidebar"></div>
+                  <div class="mock-chart-area">
+                    <div class="chart-bar" style="height: 40%;"></div>
+                    <div class="chart-bar" style="height: 70%;"></div>
+                    <div class="chart-bar" style="height: 55%;"></div>
+                    <div class="chart-bar" style="height: 90%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div class="project-meta-top">
+              <span class="project-number">04</span>
+              <span class="project-category-tag">AI SaaS Platform</span>
+            </div>
+            <h3 class="project-title">VitaCraft AI SaaS Platform</h3>
+            
+            <div class="project-tech-stack">
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/></svg>
+                React.js
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+                Node.js
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg>
+                Express.js
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+                REST API
+              </span>
+            </div>
+
+            <p class="project-summary">
+              Interactive health-tech web application generating tailored wellness plans using integrated backend Machine Learning API endpoints.
+            </p>
+            <div class="project-btn-group">
+              <button class="btn btn-coral btn-sm open-modal-btn" data-modal="modal-4">View Case Study ↗</button>
+              <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 05 -->
+        <div class="project-editorial-card reveal" data-project="05">
+          <div class="project-info">
+            <div class="project-meta-top">
+              <span class="project-number">05</span>
+              <span class="project-category-tag">Web Application</span>
+            </div>
+            <h3 class="project-title">Astrosphere</h3>
+            
+            <div class="project-tech-stack">
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>
+                JavaScript ES6
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+                NASA Open API
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+                HTML5 Canvas
+              </span>
+            </div>
+
+            <p class="project-summary">
+              Space observation web application providing real-time data feeds, astronomical visualization, and interactive sky tracking.
+            </p>
+            <div class="project-btn-group">
+              <button class="btn btn-coral btn-sm open-modal-btn" data-modal="modal-5">View Case Study ↗</button>
+              <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-visual-frame open-modal-btn" data-modal="modal-5">
+            <div class="visual-inner-canvas">
+              <div class="arch-diagram-box">
+                <div class="arch-node">NASA API</div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-node">WebGL Canvas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 06 -->
+        <div class="project-editorial-card reverse reveal" data-project="06">
+          <div class="project-visual-frame open-modal-btn" data-modal="modal-6">
+            <div class="visual-inner-canvas">
+              <div class="dashboard-mock-window">
+                <div class="mock-window-bar">
+                  <div class="window-dot"></div>
+                </div>
+                <div style="padding: 1rem; color: var(--text-muted); font-size: 0.8rem;">
+                  [ FoodIT Portal Interface Screen ]
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <div class="project-meta-top">
+              <span class="project-number">06</span>
+              <span class="project-category-tag">Full-Stack Web</span>
+            </div>
+            <h3 class="project-title">FoodIT</h3>
+            
+            <div class="project-tech-stack">
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+                Node.js
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg>
+                MongoDB
+              </span>
+              <span class="tech-logo-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+                Express Engine
+              </span>
+            </div>
+
+            <p class="project-summary">
+              Web platform for digital food ordering, menu management, and real-time order lifecycle tracking.
+            </p>
+            <div class="project-btn-group">
+              <button class="btn btn-coral btn-sm open-modal-btn" data-modal="modal-6">View Case Study ↗</button>
+              <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK & TOOLS SECTION (NEWLY ADDED IN PLACE OF PLAYGROUND) -->
+  <section class="tech-stack-section" id="techstack">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Skills & Ecosystem</div>
+        <h2 class="section-title">Tech Stack & Tools</h2>
+      </div>
+
+      <div class="tech-stack-grid reveal">
+        
+        <!-- AI & MACHINE LEARNING -->
+        <div class="tech-category-card">
+          <h3 class="tech-category-title"><span>01.</span> AI & Machine Learning</h3>
+          <div class="tech-items-flex">
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              PyTorch
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>
+              TensorFlow
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+              YOLO v8
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+              OpenCV
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+              CRNN / BiLSTM
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>
+              Scikit-Learn
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL-STACK & WEB -->
+        <div class="tech-category-card">
+          <h3 class="tech-category-title"><span>02.</span> Full-Stack Web</h3>
+          <div class="tech-items-flex">
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/></svg>
+              React.js
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+              Node.js
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg>
+              Express.js
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+              FastAPI
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>
+              JavaScript / ES6+
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4h-2V7h2z"/></svg>
+              Python
+            </div>
+          </div>
+        </div>
+
+        <!-- DATABASES & CLOUD INFRA -->
+        <div class="tech-category-card">
+          <h3 class="tech-category-title"><span>03.</span> Databases & DevOps</h3>
+          <div class="tech-items-flex">
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg>
+              MongoDB
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+              MySQL
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8L19.2 8 12 11.2 4.8 8 12 4.8z"/></svg>
+              Docker
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+              OpenSearch
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>
+              Git / GitHub
+            </div>
+            <div class="tech-item-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg>
+              REST APIs
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY MODAL TEMPLATES -->
+  <div class="case-study-modal" id="caseStudyModal">
+    <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+    <div class="modal-content-container" id="modalContent"></div>
+  </div>
+
+  <!-- EXPERIENCE & TECHNICAL JOURNEY -->
+  <section class="experience-section" id="experience">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Career</div>
+        <h2 class="section-title">Experience & Journey</h2>
+      </div>
+
+      <div class="role-card reveal">
+        <div class="role-header">
+          <div>
+            <h3 class="role-title">Software Engineer Intern — AI & Deep Tech</h3>
+            <div class="role-company">Xapien Innovatus Private Limited</div>
+          </div>
+          <div class="role-date">Recent Experience</div>
+        </div>
+        <p class="role-desc" style="line-height: 1.7; color: var(--text-muted);">
+          Engineered product-level software systems, web applications, and backend integration pipelines using industry-grade frameworks and e-commerce platforms.
+        </p>
+        <div class="tech-grid-chips">
+          <span class="tech-tag-chip">Magento 2</span>
+          <span class="tech-tag-chip">Fynd</span>
+          <span class="tech-tag-chip">WooCommerce</span>
+          <span class="tech-tag-chip">Shopify</span>
+          <span class="tech-tag-chip">React</span>
+          <span class="tech-tag-chip">PHP</span>
+          <span class="tech-tag-chip">MySQL</span>
+          <span class="tech-tag-chip">REST APIs</span>
+          <span class="tech-tag-chip">Docker</span>
+          <span class="tech-tag-chip">OpenSearch</span>
+        </div>
+      </div>
+
+      <div class="section-header reveal" style="margin-top: 5rem; margin-bottom: 2rem;">
+        <h3 style="font-size: 1.8rem; color: var(--text-white);">Technical Progression</h3>
+      </div>
+
+      <div class="journey-timeline reveal">
+        <div class="timeline-node">
+          <div class="node-stage">IMCA Academic Foundation</div>
+          <div class="node-desc">Core Computer Science, Algorithms, Data Structures and Programming Fundamentals.</div>
+        </div>
+
+        <div class="timeline-node">
+          <div class="node-stage">Full-Stack Web Development</div>
+          <div class="node-desc">Building modern frontend interfaces, Node.js backend systems, and database architectures.</div>
+        </div>
+
+        <div class="timeline-node">
+          <div class="node-stage">AI / ML & Computer Vision</div>
+          <div class="node-desc">Deep learning model training with PyTorch, OpenCV image analysis, object detection (YOLO), and CRNN sequence models.</div>
+        </div>
+
+        <div class="timeline-node">
+          <div class="node-stage">AI SaaS & Product Integration</div>
+          <div class="node-desc">Shipping production-ready AI applications, integrating API microservices, and enterprise search tools.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HUMAN ABOUT SECTION -->
+  <section class="about-human-section" id="about">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Personal Perspective</div>
+        <h2 class="human-headline">Curious by default.<br>Building by choice.</h2>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); max-width: 720px;">
+          Beyond standard software engineering, my drive comes from understanding complex systems — whether that is how deep neural networks process signals or how celestial bodies interact in astrophysics.
+        </p>
+
+        <div class="interests-flex">
+          <div class="interest-badge"><span>🤖</span> Artificial Intelligence</div>
+          <div class="interest-badge"><span>🌌</span> Astronomy</div>
+          <div class="interest-badge"><span>🪐</span> Astrophysics</div>
+          <div class="interest-badge"><span>👁️</span> Computer Vision</div>
+          <div class="interest-badge"><span>⚡</span> Deep Technology</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SIGNATURE SECTION -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      
+      <div class="contact-banner-cta reveal">
+        <div class="section-eyebrow">Start a Conversation</div>
+        <div class="big-cta-text">
+          Have something worth building? Let's create something intelligent ↗
+        </div>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div>
+          <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem;">
+            Whether you have an upcoming AI project, software engineering opportunity, or technical query, feel free to reach out.
+          </p>
+          <div style="font-family: var(--font-heading); font-size: 0.95rem; color: var(--text-white);">
+            Direct Email:<br>
+            <a href="mailto:contact@dinraj.dev" style="color: var(--accent-coral);">contact@dinraj.dev</a>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+          <input type="text" class="form-input" placeholder="Your Name" required />
+          <input type="email" class="form-input" placeholder="Your Email" required />
+          <textarea class="form-input" placeholder="Tell me about your project" rows="3" required></textarea>
+          <div>
+            <button type="submit" class="btn btn-coral">Send Message ↗</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-wrapper">
+        <div>
+          <div class="footer-brand">DINRAJ K DINESH</div>
+          <div class="footer-copy">AI Engineer · Full-Stack Software Engineer</div>
+        </div>
+
+        <div class="social-bar">
+          <a href="https://github.com" target="_blank" class="social-link">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" class="social-link">LinkedIn</a>
+          <a href="https://leetcode.com" target="_blank" class="social-link">LeetCode</a>
+          <a href="https://huggingface.co" target="_blank" class="social-link">Hugging Face</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT INTERACTIVITY -->
+  <script>
+    /* ==========================================================================
+       1. SCROLL PROGRESS INDICATOR
+       ========================================================================== */
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (window.scrollY / totalHeight) * 100;
+      progressBar.style.width = progress + '%';
+    });
+
+    /* ==========================================================================
+       2. HEADER SCROLL & ACTIVE SECTION NAVIGATION
+       ========================================================================== */
+    const header = document.getElementById('header');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= (sectionTop - 200)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    /* ==========================================================================
+       3. DARK / LIGHT THEME TOGGLE
+       ========================================================================== */
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', newTheme);
+    });
+
+    /* ==========================================================================
+       4. MOBILE MENU DRAWER
+       ========================================================================== */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.classList.toggle('active');
+      mobileDrawer.classList.toggle('active');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('active');
+        mobileDrawer.classList.remove('active');
+      });
+    });
+
+    /* ==========================================================================
+       5. DESKTOP CUSTOM INTERACTIVE CURSOR
+       ========================================================================== */
+    const cursor = document.getElementById('customCursor');
+    const follower = document.getElementById('cursorFollower');
+
+    let mouseX = 0, mouseY = 0;
+    let followerX = 0, followerY = 0;
+
+    if (window.innerWidth > 1024) {
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+      });
+
+      function animateFollower() {
+        followerX += (mouseX - followerX) * 0.15;
+        followerY += (mouseY - followerY) * 0.15;
+        follower.style.left = followerX + 'px';
+        follower.style.top = followerY + 'px';
+        requestAnimationFrame(animateFollower);
+      }
+      animateFollower();
+
+      const hoverTargets = document.querySelectorAll('a, button, .tech-pill, .capability-item, .tech-category-card');
+      hoverTargets.forEach(target => {
+        target.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        target.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+
+      const projectCards = document.querySelectorAll('.project-visual-frame');
+      projectCards.forEach(card => {
+        card.addEventListener('mouseenter', () => document.body.classList.add('cursor-view'));
+        card.addEventListener('mouseleave', () => document.body.classList.remove('cursor-view'));
+      });
+    }
+
+    /* ==========================================================================
+       6. INTERSECTION OBSERVER REVEAL ANIMATIONS
+       ========================================================================== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ==========================================================================
+       7. PROJECT CASE STUDY MODAL DATA & CONTROLLER
+       ========================================================================== */
+    const caseStudies = {
+      'modal-1': {
+        title: 'CRNN OCR Sequence Recognition',
+        category: 'Computer Vision & Deep Learning',
+        overview: 'A sequence-to-sequence recognition model designed to transcribe handwritten or printed text lines without requiring individual character segmentation.',
+        problem: 'Traditional OCR techniques rely heavily on accurate character segmentation, which breaks down under blurry, connected, or unconstrained text lines.',
+        approach: 'Combined CNN feature extraction layers with Bidirectional LSTM sequence modeling, training end-to-end using Connectionist Temporal Classification (CTC) loss.',
+        architecture: 'CNN Feature Extractor -> Reshaping Layer -> Map-to-Sequence -> BiLSTM Stack -> CTC Loss Function -> FastAPI Endpoint.',
+        result: 'Achieved high accuracy on unsegmented text lines with low inference latency via FastAPI.'
+      },
+      'modal-2': {
+        title: 'Structural Damage Severity Assessment',
+        category: 'Deep Learning & Inspection',
+        overview: 'An automated civil engineering vision system designed to detect and grade structural defects in concrete and infrastructure.',
+        problem: 'Manual structural inspections are time-consuming, subjective, and hazardous for high-altitude infrastructure.',
+        approach: 'Trained custom Convolutional Neural Network architectures on annotated structural defect datasets to classify damage severity categories.',
+        architecture: 'Image Input -> Data Augmentation Pipeline -> ResNet Backbone -> Fine-tuned Classification Head -> Risk Index Calculation.',
+        result: 'Provided automated risk severity scoring with continuous confidence updates.'
+      },
+      'modal-3': {
+        title: 'Pothole Intelligence System',
+        category: 'Autonomous Driving & Infrastructure',
+        overview: 'Real-time road surface anomaly detection pipeline tailored for municipal telemetry.',
+        problem: 'Road maintenance teams lack automated real-time tracking of surface hazards.',
+        approach: 'Fine-tuned custom YOLO object detection models optimized for fast edge inference.',
+        architecture: 'Camera Input Feed -> Frame Sampling -> YOLO Target Predictor -> Coordinate Telemetry.',
+        result: 'Delivered rapid frame detection speeds suited for real-time vehicular capture.'
+      },
+      'modal-4': {
+        title: 'VitaCraft AI SaaS Platform',
+        category: 'Full-Stack Health Tech',
+        overview: 'Full-stack application offering personal health telemetry and AI-driven recommendations.',
+        problem: 'Users need actionable wellness feedback driven by personalized data analysis.',
+        approach: 'Built a responsive React interface communicating with a modular Node.js backend integration.',
+        architecture: 'React Frontend -> REST API Gateway -> Node.js / Express -> Model Inference -> MongoDB Storage.',
+        result: 'Successfully deployed a responsive full-stack platform.'
+      },
+      'modal-5': {
+        title: 'Astrosphere',
+        category: 'Web Application',
+        overview: 'Space observation dashboard displaying real-time astronomical data.',
+        problem: 'Complex astronomical datasets are often presented in raw text without visual engagement.',
+        approach: 'Utilized Web APIs and responsive frontend rendering for intuitive sky visual tracking.',
+        architecture: 'NASA Open API -> REST Client -> Dynamic Canvas Render.',
+        result: 'Interactive interface for space data visual exploration.'
+      },
+      'modal-6': {
+        title: 'FoodIT',
+        category: 'Full-Stack Web',
+        overview: 'Digital food ordering platform with real-time lifecycle status tracking.',
+        problem: 'Small food vendors require lightweight online ordering systems.',
+        approach: 'Developed modern full-stack web structure with database state synchronization.',
+        architecture: 'Frontend Ordering App -> Node.js Engine -> Database State Manager.',
+        result: 'Streamlined order workflows.'
+      }
+    };
+
+    const caseStudyModal = document.getElementById('caseStudyModal');
+    const modalContent = document.getElementById('modalContent');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const modalKey = btn.getAttribute('data-modal');
+        const data = caseStudies[modalKey];
+
+        if (data) {
+          modalContent.innerHTML = `
+            <div class="case-study-header">
+              <div class="project-category-tag" style="display:inline-block; margin-bottom: 0.8rem;">${data.category}</div>
+              <h2 class="case-study-title">${data.title}</h2>
+            </div>
+            
+            <div class="case-study-section-block">
+              <h3 class="case-study-heading">Overview</h3>
+              <p class="case-study-text">${data.overview}</p>
+            </div>
+
+            <div class="case-study-section-block">
+              <h3 class="case-study-heading">Problem Statement</h3>
+              <p class="case-study-text">${data.problem}</p>
+            </div>
+
+            <div class="case-study-section-block">
+              <h3 class="case-study-heading">Technical Approach</h3>
+              <p class="case-study-text">${data.approach}</p>
+            </div>
+
+            <div class="case-study-section-block">
+              <h3 class="case-study-heading">System Architecture</h3>
+              <p class="case-study-text" style="font-family: var(--font-heading); background: var(--bg-card); padding: 1rem; border-radius: 6px; border: 1px solid var(--border-subtle);">${data.architecture}</p>
+            </div>
+
+            <div class="case-study-section-block">
+              <h3 class="case-study-heading">Results & Impact</h3>
+              <p class="case-study-text">${data.result}</p>
+            </div>
+          `;
+          caseStudyModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    modalCloseBtn.addEventListener('click', () => {
+      caseStudyModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+  </script>
+</body>
+</html>
