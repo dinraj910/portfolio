@@ -1,60 +1,71 @@
 import { useState, useEffect } from 'react';
 
 export default function Navbar() {
-    const [scrolled, setScrolled] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-    const handleNav = (e, id) => {
-        e.preventDefault();
-        setMobileOpen(false);
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    };
+  const handleNav = (e, id) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-    return (
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
-            <div className="navbar-inner">
-                <a href="#" className="navbar-logo">
-                    DK<span className="accent">D</span>
-                </a>
+  const toggleTheme = () => {
+    const htmlEl = document.documentElement;
+    const currentTheme = htmlEl.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', newTheme);
+  };
 
-                <div className={`navbar-links ${mobileOpen ? 'open' : ''}`}>
-                    <a href="#about" onClick={(e) => handleNav(e, 'about')}>About</a>
-                    <a href="#tech-stack" onClick={(e) => handleNav(e, 'tech-stack')}>Tech Stack</a>
-                    <a href="#projects" onClick={(e) => handleNav(e, 'projects')}>Projects</a>
-                    <a href="#ai-lab" onClick={(e) => handleNav(e, 'ai-lab')}>Expertise</a>
-                    <a href="#achievements" onClick={(e) => handleNav(e, 'achievements')}>Achievements</a>
-                    <a
-                        href="/DinrajkDineshResume_v5.pdf"
-                        download="DinrajkDinesh_Resume.pdf"
-                        className="navbar-resume"
-                        id="navbar-resume-link"
-                    >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline',verticalAlign:'middle',marginRight:'5px'}}>
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        Resume
-                    </a>
-                    <a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="navbar-cta">Contact</a>
-                </div>
+  return (
+    <>
+      <header className={`header ${scrolled ? 'scrolled' : ''}`} id="header">
+        <div className="container nav-wrapper">
+          <a href="#" className="brand-logo">DK<span className="dot"></span></a>
+          
+          <div className="nav-controls">
+            <ul className="nav-menu">
+              <li><a href="#about" onClick={(e) => handleNav(e, 'about')} className="nav-link">About</a></li>
+              <li><a href="#experience" onClick={(e) => handleNav(e, 'experience')} className="nav-link">Experience</a></li>
+              <li><a href="#projects" onClick={(e) => handleNav(e, 'projects')} className="nav-link">Projects</a></li>
+              <li><a href="#education" onClick={(e) => handleNav(e, 'education')} className="nav-link">Education</a></li>
+              <li><a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="nav-link">Contact</a></li>
+            </ul>
 
-                <button
-                    className="mobile-toggle"
-                    onClick={() => setMobileOpen(!mobileOpen)}
-                    aria-label="Toggle navigation menu"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </nav>
-    );
+            <button className="theme-toggle-btn" id="themeToggle" onClick={toggleTheme} aria-label="Toggle Theme">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18.75a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-1.5a.75.75 0 0 1 .75-.75ZM7.226 18.894a.75.75 0 0 0 1.06 1.06l1.591-1.59a.75.75 0 1 0-1.061-1.06l-1.59 1.59ZM2.25 12a.75.75 0 0 1 .75-.75H5.25a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1-.75-.75ZM6.166 7.226a.75.75 0 0 0-1.06-1.06l-1.59 1.591a.75.75 0 1 0 1.061 1.06l1.59-1.591Z" />
+              </svg>
+            </button>
+
+            <button 
+              className={`mobile-menu-btn ${mobileOpen ? 'active' : ''}`} 
+              id="mobileMenuBtn"
+              onClick={() => setMobileOpen(!mobileOpen)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className={`mobile-drawer ${mobileOpen ? 'active' : ''}`} id="mobileDrawer">
+        <ul className="mobile-nav-list">
+          <li><a href="#about" onClick={(e) => handleNav(e, 'about')} className="mobile-nav-link">About</a></li>
+          <li><a href="#experience" onClick={(e) => handleNav(e, 'experience')} className="mobile-nav-link">Experience</a></li>
+          <li><a href="#projects" onClick={(e) => handleNav(e, 'projects')} className="mobile-nav-link">Projects</a></li>
+          <li><a href="#education" onClick={(e) => handleNav(e, 'education')} className="mobile-nav-link">Education</a></li>
+          <li><a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="mobile-nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </>
+  );
 }
