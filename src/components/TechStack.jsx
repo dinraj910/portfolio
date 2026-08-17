@@ -1,31 +1,73 @@
-const techCategories = [
-  {
-    title: "Programming Languages",
-    skills: ["JavaScript", "TypeScript", "Python", "Java", "C", "C++", "SQL", "PHP", "HTML5", "CSS3"]
-  },
-  {
-    title: "Frontend Development",
-    skills: ["React.js", "Next.js", "Electron Js", "Three.js", "Tailwind CSS", "Redux", "React Native", "Socket.io"]
-  },
-  {
-    title: "Backend Development",
-    skills: ["Node.js", "Express.js", "PHP", "REST API Development", "Flask", "FastAPI", "WebSocket", "JWT Authentication"]
-  },
-  {
-    title: "AI & Machine Learning",
-    skills: ["TensorFlow", "PyTorch", "Keras", "Scikit-learn", "OpenCV", "Hugging Face", "YOLOv8"]
-  },
-  {
-    title: "Databases",
-    skills: ["MongoDB", "MySQL", "PostgreSQL", "Oracle Database", "Supabase"]
-  },
-  {
-    title: "Cloud & DevOps",
-    skills: ["AWS", "Azure", "Docker", "Git", "GitHub", "CI/CD", "Vercel", "Render"]
-  }
-];
-
 export default function TechStack() {
+  const categories = [
+    {
+      title: 'Programming Languages',
+      techs: [
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+        { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
+        { name: 'C', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg' },
+        { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg' },
+        { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
+        { name: 'SQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+        { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+        { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' }
+      ],
+    },
+    {
+      title: 'Frontend Development',
+      techs: [
+        { name: 'React.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'Redux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg' },
+        { name: 'Three.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg' },
+        { name: 'React Native', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' }
+      ],
+    },
+    {
+      title: 'Backend Development',
+      techs: [
+        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+        { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg' },
+        { name: 'Flask', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg' },
+        { name: 'FastAPI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' }
+      ],
+    },
+    {
+      title: 'AI & Machine Learning',
+      techs: [
+        { name: 'TensorFlow', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
+        { name: 'PyTorch', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg' },
+        { name: 'Keras', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Keras_logo.svg' },
+        { name: 'Scikit-learn', icon: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg' },
+        { name: 'OpenCV', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg' },
+        { name: 'Hugging Face', icon: 'https://huggingface.co/front/assets/huggingface_logo-noborder.svg' }
+      ],
+    },
+    {
+      title: 'Databases',
+      techs: [
+        { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
+        { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+        { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+        { name: 'Oracle', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg' },
+        { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' }
+      ],
+    },
+    {
+      title: 'Cloud & DevOps',
+      techs: [
+        { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
+        { name: 'Azure', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' },
+        { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
+        { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
+        { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' }
+      ],
+    }
+  ];
+
   return (
     <>
       <div className="marquee-section">
@@ -86,15 +128,16 @@ export default function TechStack() {
           </div>
           
           <div className="tech-stack-grid">
-            {techCategories.map((category, idx) => (
+            {categories.map((category, idx) => (
               <div className="tech-category-card reveal" key={idx}>
                 <h3 className="tech-category-title">
                   <span>//</span> {category.title}
                 </h3>
                 <div className="tech-items-flex">
-                  {category.skills.map((skill, i) => (
+                  {category.techs.map((tech, i) => (
                     <span className="tech-item-badge" key={i}>
-                      {skill}
+                      <img src={tech.icon} alt={tech.name} style={{ width: '18px', height: '18px', display: 'block' }} loading="lazy" />
+                      {tech.name}
                     </span>
                   ))}
                 </div>

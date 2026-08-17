@@ -102,10 +102,10 @@ function App() {
       
       <Navbar />
       <Hero />
-      <TechStack />
-      <Experience />
       <About />
+      <Experience />
       <Projects />
+      <TechStack />
       <Education />
       <Contact />
       <Footer />

@@ -34,6 +34,7 @@ export default function Navbar() {
               <li><a href="#about" onClick={(e) => handleNav(e, 'about')} className="nav-link">About</a></li>
               <li><a href="#experience" onClick={(e) => handleNav(e, 'experience')} className="nav-link">Experience</a></li>
               <li><a href="#projects" onClick={(e) => handleNav(e, 'projects')} className="nav-link">Projects</a></li>
+              <li><a href="#tech-stack" onClick={(e) => handleNav(e, 'tech-stack')} className="nav-link">Tech Stack</a></li>
               <li><a href="#education" onClick={(e) => handleNav(e, 'education')} className="nav-link">Education</a></li>
               <li><a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="nav-link">Contact</a></li>
             </ul>
@@ -62,6 +63,7 @@ export default function Navbar() {
           <li><a href="#about" onClick={(e) => handleNav(e, 'about')} className="mobile-nav-link">About</a></li>
           <li><a href="#experience" onClick={(e) => handleNav(e, 'experience')} className="mobile-nav-link">Experience</a></li>
           <li><a href="#projects" onClick={(e) => handleNav(e, 'projects')} className="mobile-nav-link">Projects</a></li>
+          <li><a href="#tech-stack" onClick={(e) => handleNav(e, 'tech-stack')} className="mobile-nav-link">Tech Stack</a></li>
           <li><a href="#education" onClick={(e) => handleNav(e, 'education')} className="mobile-nav-link">Education</a></li>
           <li><a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="mobile-nav-link">Contact</a></li>
         </ul>
