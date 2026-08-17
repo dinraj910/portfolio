@@ -42,9 +42,6 @@ export default function Hero() {
               <a href="https://linkedin.com/in/dinraj-k-dinesh-07956b254" target="_blank" rel="noopener noreferrer" className="social-link">
                 LINKEDIN
               </a>
-              <a href="https://dinrajkdinesh.vercel.app" target="_blank" rel="noopener noreferrer" className="social-link">
-                WEBSITE
-              </a>
             </div>
           </div>
           
