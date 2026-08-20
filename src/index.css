@@ -830,8 +830,20 @@
       align-items: center;
     }
 
-    .project-editorial-card.reverse {
-      grid-template-columns: 1fr 1fr;
+    .project-editorial-content {
+      order: 1;
+    }
+
+    .project-visual-frame {
+      order: 2;
+    }
+
+    .project-editorial-card.reverse .project-editorial-content {
+      order: 2;
+    }
+
+    .project-editorial-card.reverse .project-visual-frame {
+      order: 1;
     }
 
     .project-meta-top {
@@ -1429,6 +1441,24 @@
         gap: 3.5rem;
       }
 
+      /* Force project image above text on mobile */
+      .project-editorial-content { 
+        order: 2 !important; 
+      }
+      .project-visual-frame { 
+        order: 1 !important; 
+        margin-bottom: 1rem; 
+      }
+
+      /* Make experience cards and tech stack more compact */
+      .role-card { 
+        padding: 2rem; 
+        margin-bottom: 3rem; 
+      }
+      .tech-category-card { 
+        padding: 1.5rem; 
+      }
+
       .capability-item {
         grid-template-columns: 0.1fr 1fr;
         gap: 1rem;
@@ -1462,5 +1492,20 @@
 
       .credible-stats-grid {
         grid-template-columns: 1fr;
+      }
+
+      /* Further shrink experience items for small phones */
+      .role-card { 
+        padding: 1.5rem; 
+      }
+      .projects-stack { 
+        gap: 4rem; 
+      }
+      .role-header { 
+        flex-direction: column; 
+        gap: 0.8rem; 
+      }
+      .journey-timeline { 
+        gap: 1.8rem; 
       }
     }

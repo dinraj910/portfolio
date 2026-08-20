@@ -83,7 +83,7 @@ export default function Projects() {
         <div className="projects-stack">
           {projects.map((project, idx) => (
             <div className={`project-editorial-card reveal ${idx % 2 !== 0 ? 'reverse' : ''}`} key={project.number}>
-              <div className="project-editorial-content" style={{ order: idx % 2 !== 0 ? 2 : 1 }}>
+              <div className="project-editorial-content">
                 <div className="project-meta-top">
                   <span className="project-number">{project.number}</span>
                   <span className="project-category-tag">{project.category}</span>
@@ -117,7 +117,7 @@ export default function Projects() {
                 </div>
               </div>
               
-              <div className="project-visual-frame" style={{ order: idx % 2 !== 0 ? 1 : 2 }}>
+              <div className="project-visual-frame">
                 <img src={project.image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
               </div>
             </div>
